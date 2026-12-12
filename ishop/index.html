@@ -101,6 +101,10 @@ h2.t span{color:var(--tx2)}
 .card .cuota{font-size:12px;color:var(--tx2);margin:4px 0 14px}
 .card .acc{margin-top:auto;display:grid;gap:8px}
 .card .acc .btn{padding:10px 14px;font-size:14px}
+.ph{display:grid;place-items:center;width:78%;aspect-ratio:1;border-radius:22px;background:linear-gradient(145deg,#eef0ff,#fde8f2);color:#3b3f6b;font-weight:700;font-size:18px;text-align:center;padding:14px;line-height:1.2}
+.ph.mini{width:78px;height:78px;margin:0 auto 10px;font-size:11px;border-radius:16px;padding:6px}
+.ph.xs{width:56px;height:56px;font-size:8px;border-radius:10px;padding:3px}
+.slide .img .ph{width:340px;font-size:30px}
 .vacio-res{grid-column:1/-1;text-align:center;color:var(--tx2);padding:40px 0}
 /* Bloques promo */
 .promos{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -300,6 +304,7 @@ footer .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px
 <script>
 const W='51913251708';
 const im=id=>`https://static.wixstatic.com/media/${id}`;
+const img=(x,cls='')=>`<img loading="lazy" src="${im(x.i)}" alt="${x.n}" onerror="this.outerHTML='<span class=&quot;ph ${cls}&quot;>${x.n.replace(/"/g,'')}</span>'">`;
 const P=[
  {n:'iPhone 17 Pro Max',p:6800,c:'iphone',i:'0e0b95_3a611afaa7c04fc8a706523a395a8312~mv2.png',b:'Nuevo',d:'El iPhone más avanzado.'},
  {n:'iPhone 17 Pro',p:5000,c:'iphone',i:'0e0b95_739f9a7fd1084005b93df29551113bad~mv2.png',b:'Nuevo',d:'Potencia Pro en tamaño ideal.'},
@@ -335,10 +340,10 @@ const hasta=(x)=>x.c==='samsung'?'Samsung':'';
 /* Hero */
 const SL=[
  {k:0,s:'Nuevo en Boxera',h:'iPhone 17 Pro Max',p:'El iPhone más avanzado, con 12 meses de garantía.'},
- {k:15,s:'Nuevo',h:'Galaxy S26 Ultra',p:'512 GB de pura potencia. Recíbelo hoy en Lima.'},
+ {k:1,s:'Nuevo',h:'iPhone 17 Pro',p:'Potencia Pro en un tamaño ideal. Recíbelo hoy en Lima.'},
  {k:16,s:'Para crear sin límites',h:'MacBook Pro M4 Max',p:'La Mac más potente, en tu tienda Boxera.'},
 ];
-$('slides').innerHTML=SL.map((s,i)=>{const x=P[s.k];return `<div class="slide ${i?'':'on'}"><div class="txt"><small>${s.s}</small><h1>${s.h}</h1><p>${s.p}</p><div class="desde">Desde <b>${sol(x.p)}</b> · o sepáralo con S/ 50</div><div class="btns"><a class="btn az" href="#" data-add="${x.id}">Comprar</a><a class="btn li" target="_blank" href="${wa('Hola Boxera, me interesa el '+x.n+'. ¿Tienen stock?')}">Consultar por WhatsApp</a></div></div><div class="img"><img src="${im(x.i,900)}" alt="${x.n}"></div></div>`}).join('');
+$('slides').innerHTML=SL.map((s,i)=>{const x=P[s.k];return `<div class="slide ${i?'':'on'}"><div class="txt"><small>${s.s}</small><h1>${s.h}</h1><p>${s.p}</p><div class="desde">Desde <b>${sol(x.p)}</b> · o sepáralo con S/ 50</div><div class="btns"><a class="btn az" href="#" data-add="${x.id}">Comprar</a><a class="btn li" target="_blank" href="${wa('Hola Boxera, me interesa el '+x.n+'. ¿Tienen stock?')}">Consultar por WhatsApp</a></div></div><div class="img">${img(x)}</div></div>`}).join('');
 $('dots').innerHTML=SL.map((_,i)=>`<button class="${i?'':'on'}" aria-label="Ver banner ${i+1}"></button>`).join('');
 let cur=0,timer;
 function ir(i){const s=document.querySelectorAll('.slide'),d=document.querySelectorAll('#dots button');s[cur].classList.remove('on');d[cur].classList.remove('on');cur=(i+s.length)%s.length;s[cur].classList.add('on');d[cur].classList.add('on')}
@@ -348,17 +353,17 @@ document.querySelectorAll('#dots button').forEach((b,i)=>b.onclick=()=>{ir(i);au
 /* Tira de categorías */
 const CATS=[['iphone','iPhone',2],['samsung','Samsung',15],['mac','Mac',17],['watch','Apple Watch',18],['pencil','Apple Pencil',21],['oferta','Ofertas',3]];
 $('catStrip').innerHTML=CATS.map(([c,n,k])=>{const l=c==='oferta'?P.filter(x=>x.b==='Oferta'):P.filter(x=>x.c===c);const m=Math.min(...l.map(x=>x.p));
- return `<a href="#productos" data-go="${c}"><img src="${im(P[k].i,240)}" alt=""><b>${n}</b><small>Desde ${sol(m)}</small></a>`}).join('');
+ return `<a href="#productos" data-go="${c}">${img(P[k],'mini')}<b>${n}</b><small>Desde ${sol(m)}</small></a>`}).join('');
 
 /* Novedades */
-$('rail').innerHTML=P.filter(x=>x.d).map(x=>`<a class="nov" href="#" data-add="${x.id}"><div class="pic"><img loading="lazy" src="${im(x.i)}" alt="${x.n}"></div><span class="tag">${x.b||''}</span><h3>${x.n}</h3><p>${x.d}</p><div class="pr">Desde <b>${sol(x.p)}</b></div></a>`).join('');
+$('rail').innerHTML=P.filter(x=>x.d).map(x=>`<a class="nov" href="#" data-add="${x.id}"><div class="pic">${img(x)}</div><span class="tag">${x.b||''}</span><h3>${x.n}</h3><p>${x.d}</p><div class="pr">Desde <b>${sol(x.p)}</b></div></a>`).join('');
 document.querySelectorAll('.flecha').forEach(b=>b.onclick=()=>$('rail').scrollBy({left:+b.dataset.r*640,behavior:'smooth'}));
 
 /* Productos */
 let filtro='todos',q='';
 function pintar(){
   const l=P.filter(x=>(filtro==='todos'||(filtro==='oferta'?x.b==='Oferta':x.c===filtro))&&(!q||x.n.toLowerCase().includes(q)));
-  $('grid').innerHTML=l.length?l.map(x=>`<div class="card"><span class="tag ${x.b==='Más vendido'?'az':''}">${x.b||''}</span><div class="pic"><img loading="lazy" src="${im(x.i)}" alt="${x.n}"></div><h3>${x.n}</h3><div class="precio">${sol(x.p)}</div><div class="cuota">o sepáralo desde S/ 50</div><div class="acc"><a class="btn az" href="#" data-add="${x.id}">Agregar al carrito</a><a class="btn li" target="_blank" href="${wa('Hola Boxera, me interesa el '+x.n+' ('+sol(x.p)+'). ¿Tienen stock?')}">Consultar</a></div></div>`).join(''):`<div class="vacio-res">No encontramos “${q}”. <a style="color:var(--azul)" target="_blank" href="${wa('Hola Boxera, ¿tienen '+q+'?')}">Pregúntanos por WhatsApp ›</a></div>`;
+  $('grid').innerHTML=l.length?l.map(x=>`<div class="card"><span class="tag ${x.b==='Más vendido'?'az':''}">${x.b||''}</span><div class="pic">${img(x)}</div><h3>${x.n}</h3><div class="precio">${sol(x.p)}</div><div class="cuota">o sepáralo desde S/ 50</div><div class="acc"><a class="btn az" href="#" data-add="${x.id}">Agregar al carrito</a><a class="btn li" target="_blank" href="${wa('Hola Boxera, me interesa el '+x.n+' ('+sol(x.p)+'). ¿Tienen stock?')}">Consultar</a></div></div>`).join(''):`<div class="vacio-res">No encontramos “${q}”. <a style="color:var(--azul)" target="_blank" href="${wa('Hola Boxera, ¿tienen '+q+'?')}">Pregúntanos por WhatsApp ›</a></div>`;
 }
 function filtrar(f){filtro=f;document.querySelectorAll('#filtros button').forEach(b=>b.classList.toggle('on',b.dataset.f===f));pintar()}
 document.querySelectorAll('#filtros button').forEach(b=>b.onclick=()=>filtrar(b.dataset.f));
@@ -378,7 +383,7 @@ function render(){
   const ids=Object.keys(cart).filter(k=>cart[k]>0),n=ids.reduce((s,k)=>s+cart[k],0),t=ids.reduce((s,k)=>s+cart[k]*P[k].p,0);
   $('cartN').textContent=n;$('cartN').classList.toggle('on',n>0);
   if(!n){$('items').innerHTML='<p style="text-align:center;color:var(--tx2);padding:60px 0">Tu carrito está vacío.</p>';$('pie').innerHTML='';return}
-  $('items').innerHTML=ids.map(k=>`<div class="it"><img src="${im(P[k].i,120)}" alt=""><div class="nm">${P[k].n}<small>${sol(P[k].p)}</small></div><div class="qty"><button data-q="${k}" data-d="-1">−</button>${cart[k]}<button data-q="${k}" data-d="1">+</button></div></div>`).join('');
+  $('items').innerHTML=ids.map(k=>`<div class="it"><span style="width:56px;height:56px;display:grid;place-items:center;flex:none">${img(P[k],'xs')}</span><div class="nm">${P[k].n}<small>${sol(P[k].p)}</small></div><div class="qty"><button data-q="${k}" data-d="-1">−</button>${cart[k]}<button data-q="${k}" data-d="1">+</button></div></div>`).join('');
   const tienda=$('tiendaSel').value;
   const msg='Hola Boxera, quiero hacer este pedido:\n'+ids.map(k=>`• ${cart[k]} x ${P[k].n} (${sol(P[k].p)})`).join('\n')+`\nTotal: ${sol(t)}`+(tienda?`\nTienda: ${tienda}`:'');
   $('pie').innerHTML=`<div class="tot"><span>Total</span><span>${sol(t)}</span></div><small>Delivery gratis en Lima · Envíos a provincia con Olva</small><a class="btn wa" style="width:100%" target="_blank" href="${wa(msg)}">Finalizar pedido por WhatsApp</a>`;
