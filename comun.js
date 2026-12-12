@@ -116,4 +116,5 @@ document.addEventListener('click',e=>{
 $('tiendaSel').value=localStorage.getItem('bxTienda')||'';
 $('tiendaSel').addEventListener('change',()=>{localStorage.setItem('bxTienda',$('tiendaSel').value);pintarBolsa()});
 pintarBolsa();
+if(BASE)$('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.value.trim())location.href=`${BASE}?q=${encodeURIComponent(e.target.value.trim())}#productos`});
 if(location.hash&&porId(location.hash.slice(1)))abrirFicha(location.hash.slice(1));

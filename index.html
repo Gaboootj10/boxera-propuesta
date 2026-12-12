@@ -251,6 +251,7 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g
 document.addEventListener('keydown',e=>{if(e.key==='Enter'){const v=e.target.closest&&e.target.closest('[data-ver]');if(v&&v.tagName==='DIV')abrirFicha(v.dataset.ver)}});
 $('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();filtrar('todos');if(q)$('productos').scrollIntoView({behavior:'smooth'})});
 filtrar(new URLSearchParams(location.search).get('f')||'todos');
+const qq=new URLSearchParams(location.search).get('q');if(qq){$('q').value=qq;q=qq.toLowerCase();pintar()}
 
 /* Plan Acumulativo */
 $('meta').innerHTML=['iphone-17','iphone-17-pro','iphone-17-pro-max','iphone-16-pro-max','galaxy-s26-ultra'].map(id=>`<option value="${id}">${porId(id).n} · ${sol(porId(id).p)}</option>`).join('');$('meta').value='iphone-17-pro';
