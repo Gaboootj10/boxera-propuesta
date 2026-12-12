@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Comparar modelos | Boxera</title>
+<meta name="description" content="Compara iPhone, Samsung, Mac y Apple Watch lado a lado: pantalla, chip, cámaras, batería, colores y precio en Boxera.">
+<link rel="stylesheet" href="../estilo.css">
+<style>
+.cab{text-align:center;padding:64px 0 36px}
+.cab h1{font-size:clamp(36px,5vw,56px);font-weight:600;letter-spacing:-.035em;line-height:1.05}
+.cab p{color:var(--tx2);font-size:19px;margin-top:10px}
+.cols{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:28px}
+.sel{position:relative}
+.sel select{width:100%;appearance:none;-webkit-appearance:none;border:1px solid #d2d2d7;border-radius:12px;padding:13px 40px 13px 16px;font-size:15px;background:#fff;outline:0;cursor:pointer}
+.sel::after{content:"";position:absolute;right:16px;top:50%;width:7px;height:7px;border-right:1.5px solid var(--tx2);border-bottom:1.5px solid var(--tx2);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.mod{text-align:center;padding-top:26px}
+.mod img{height:260px;width:100%;object-fit:contain;mix-blend-mode:multiply;cursor:pointer}
+.mod .sw-r{display:flex;gap:7px;justify-content:center;margin:20px 0 14px;flex-wrap:wrap}
+.mod .sw-r i{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
+.mod h2{font-size:22px;font-weight:600;letter-spacing:-.02em}
+.mod .pr{font-size:17px;margin:4px 0 16px}
+.mod .acc{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.mod .acc .btn{padding:9px 18px;font-size:14px}
+.filas{margin-top:46px}
+.fila{border-top:1px solid var(--linea);padding:26px 0}
+.fila h3{font-size:13px;font-weight:600;color:var(--tx2);text-align:center;margin-bottom:14px;letter-spacing:.01em}
+.fila .cols div{text-align:center;font-size:15px;line-height:1.5}
+.fila .cols div.dif{font-weight:500}
+.fila .vacio-c{color:var(--tx3)}
+.opc{display:flex;justify-content:center;gap:10px;margin-bottom:34px;font-size:14px;color:var(--tx2);align-items:center;flex-wrap:wrap}
+.opc button{border:1px solid #d2d2d7;background:#fff;border-radius:999px;padding:7px 16px;font-size:13px}
+.opc button.on{background:var(--tx);color:#fff;border-color:var(--tx)}
+.oculto{position:absolute;left:-9999px}
+@media(max-width:700px){.cols{gap:12px}.mod img{height:150px}.mod h2{font-size:16px}.mod .pr{font-size:14px}.mod .acc .btn.sec{display:none}.fila .cols div{font-size:13px}.sel select{font-size:13px;padding:11px 28px 11px 10px}.sel::after{right:10px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="wrap cab">
+    <h1>Compara los modelos.</h1>
+    <p>Elige hasta tres equipos y mira sus diferencias lado a lado.</p>
+  </div>
+  <div class="wrap">
+    <div class="opc"><span>Comparar</span><button data-n="2">2 equipos</button><button data-n="3">3 equipos</button></div>
+    <div class="cols" id="sels"></div>
+    <div class="cols" id="mods"></div>
+    <div class="filas" id="filas"></div>
+    <p style="text-align:center;color:var(--tx3);font-size:12px;margin:30px 0 70px">Especificaciones de referencia del fabricante. Precios de Boxera, sujetos a stock.</p>
+  </div>
+</main>
+
+<script>window.BASE='../';</script>
+<script src="../datos.js"></script>
+<script src="../comun.js"></script>
+<script>
+const GRUPOS=[['iphone','iPhone'],['samsung','Samsung'],['mac','Mac'],['watch','Apple Watch'],['pencil','Apple Pencil']];
+const pq=new URLSearchParams(location.search);
+let elegidos=[pq.get('a'),pq.get('b'),pq.get('c')].filter(id=>porId(id));
+const def=['iphone-17-pro','iphone-17','iphone-16'];
+let n=elegidos.length>2?3:(innerWidth<700?2:3);
+const base=porId(elegidos[0]||def[0]).c;
+while(elegidos.length<3){const sig=[...def,...PRODUCTOS.map(x=>x.id)].find(id=>!elegidos.includes(id)&&porId(id).c===base);elegidos.push(sig||def.find(id=>!elegidos.includes(id)))}
+
+const opciones=sel=>GRUPOS.map(([c,t])=>`<optgroup label="${t}">${PRODUCTOS.filter(x=>x.c===c).map(x=>`<option value="${x.id}" ${x.id===sel?'selected':''}>${x.n}</option>`).join('')}</optgroup>`).join('');
+
+function pintar(){
+  document.documentElement.style.setProperty('--n',n);
+  document.querySelectorAll('.opc button').forEach(b=>b.classList.toggle('on',+b.dataset.n===n));
+  const L=elegidos.slice(0,n).map(porId);
+  $('sels').innerHTML=L.map((x,i)=>`<label class="sel"><span class="oculto">Modelo ${i+1}</span><select data-i="${i}">${opciones(x.id)}</select></label>`).join('');
+  $('mods').innerHTML=L.map(x=>`<div class="mod"><img src="${foto(x,BASE)}" alt="${x.n}" data-ver="${x.id}"><div class="sw-r">${x.colores.map(c=>`<i style="background:${c.h}" title="${c.n}"></i>`).join('')}</div><h2>${x.n}</h2><div class="pr">${sol(x.p)}</div><div class="acc"><button class="btn prim" data-add="${x.id}">Agregar</button><button class="btn sec" data-ver="${x.id}">Ver detalles</button></div></div>`).join('');
+  const claves=[];L.forEach(x=>Object.keys(x.s).forEach(k=>{if(!claves.includes(k))claves.push(k)}));
+  const filas=[['Precio',L.map(x=>sol(x.p))],['Colores',L.map(x=>x.colores.map(c=>c.n).join(', '))],...claves.map(k=>[k,L.map(x=>x.s[k])])];
+  $('filas').innerHTML=filas.map(([k,vs])=>{const dif=new Set(vs).size>1;return `<div class="fila"><h3>${k}</h3><div class="cols">${vs.map(v=>`<div class="${v?(dif?'dif':''):'vacio-c'}">${v||'—'}</div>`).join('')}</div></div>`}).join('');
+  document.querySelectorAll('#sels select').forEach(s=>s.onchange=()=>{elegidos[+s.dataset.i]=s.value;url();pintar()});
+}
+function url(){const p=new URLSearchParams();['a','b','c'].slice(0,n).forEach((k,i)=>p.set(k,elegidos[i]));history.replaceState(null,'','?'+p)}
+document.querySelectorAll('.opc button').forEach(b=>b.onclick=()=>{n=+b.dataset.n;url();pintar()});
+pintar();
+</script>
+</body>
+</html>
