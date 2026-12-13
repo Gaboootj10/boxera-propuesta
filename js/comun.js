@@ -67,7 +67,7 @@ function pintarBolsa(){
   const n=bolsa.reduce((s,i)=>s+i.q,0),t=bolsa.reduce((s,i)=>s+i.q*porId(i.id).p,0);
   $('cartN').textContent=n;$('cartN').classList.toggle('on',n>0);
   if(!n){$('items').innerHTML='<p class="vacio">Tu bolsa está vacía.</p>';$('pie').innerHTML='';return}
-  $('items').innerHTML=bolsa.map((i,k)=>{const x=porId(i.id);return `<div class="it"><img src="${foto(x,BASE)}" alt=""><div class="nm">${x.n}<small>${i.color} · ${sol(x.p)}</small></div><div class="qty"><button data-k="${k}" data-d="-1" aria-label="Quitar uno">−</button>${i.q}<button data-k="${k}" data-d="1" aria-label="Agregar uno">+</button></div></div>`}).join('');
+  $('items').innerHTML=bolsa.map((i,k)=>{const x=porId(i.id);return `<div class="it"><img src="${foto(x,BASE,i.color)}" alt=""><div class="nm">${x.n}<small>${i.color} · ${sol(x.p)}</small></div><div class="qty"><button data-k="${k}" data-d="-1" aria-label="Quitar uno">−</button>${i.q}<button data-k="${k}" data-d="1" aria-label="Agregar uno">+</button></div></div>`}).join('');
   const tienda=$('tiendaSel').value;
   const msg='Hola Boxera, quiero hacer este pedido:\n'+bolsa.map(i=>`- ${i.q} x ${porId(i.id).n} (${i.color}) ${sol(porId(i.id).p)}`).join('\n')+`\nTotal: ${sol(t)}`+(tienda?`\nTienda: ${tienda}`:'');
   $('pie').innerHTML=`<div class="tot"><span>Total</span><span>${sol(t)}</span></div><small>Delivery gratis en Lima · Envíos a provincia con Olva Courier</small><a class="btn prim" style="width:100%" target="_blank" href="${wa(msg)}">Finalizar pedido por WhatsApp</a>`;
@@ -77,11 +77,11 @@ $('cartBtn').onclick=()=>abrirBolsa(true);$('cerrar').onclick=()=>abrirBolsa(fal
 
 /* Ficha del equipo */
 let fichaId=null;
-function abrirFicha(id){
-  const x=porId(id);if(!x)return;fichaId=id;let ci=0;
+function abrirFicha(id,color){
+  const x=porId(id);if(!x)return;fichaId=id;let ci=Math.max(0,x.colores.findIndex(c=>c.n===color));
   const f=$('ficha');
   f.innerHTML=`<button class="ico fx" id="fCerrar" aria-label="Cerrar">${ICO.x}</button>
-   <div class="vis"><img id="fImg" src="${foto(x,BASE)}" alt="${x.n}"><div class="tono" id="fTono"></div></div>
+   <div class="vis"><img id="fImg" src="${foto(x,BASE,x.colores[ci].n)}" alt="${x.n}"><div class="tono" id="fTono"></div></div>
    <div class="info">
      <span class="eyebrow">${x.b||'&nbsp;'}</span>
      <h2 id="fNom">${x.n}</h2>
@@ -94,9 +94,10 @@ function abrirFicha(id){
      <a class="lnk" style="margin-top:16px;font-size:14px" href="${BASE}comparar/?a=${x.id}">Comparar con otro modelo ›</a>
      <p class="nota">Disponibilidad de colores sujeta a stock en tienda. Especificaciones de referencia del fabricante.</p>
    </div>`;
-  const elegir=i=>{ci=i;f.querySelectorAll('.sw').forEach((s,k)=>s.classList.toggle('on',k===i));$('fCol').textContent='· '+x.colores[i].n;$('fTono').textContent=x.colores.length>1?`${x.colores.length} colores disponibles`:'';
+  const elegir=i=>{ci=i;f.querySelectorAll('.sw').forEach((s,k)=>{s.classList.toggle('on',k===i);s.setAttribute('aria-pressed',k===i)});$('fCol').textContent='· '+x.colores[i].n;$('fTono').textContent=x.colores.length>1?`${x.n} en ${x.colores[i].n}`:'';
+    cambiarFoto($('fImg'),foto(x,BASE,x.colores[i].n),`${x.n} en ${x.colores[i].n}`);
     $('fWa').href=wa(`Hola Boxera, ¿tienen stock del ${x.n} en color ${x.colores[i].n}?`)};
-  f.querySelectorAll('.sw').forEach(s=>s.onclick=()=>elegir(+s.dataset.i));elegir(0);
+  f.querySelectorAll('.sw').forEach(s=>s.onclick=()=>elegir(+s.dataset.i));elegir(ci);
   $('fAdd').onclick=()=>agregar(x.id,x.colores[ci].n);
   $('fCerrar').onclick=cerrarFicha;
   f.classList.add('on');velo(true);history.replaceState(null,'','#'+x.id);
@@ -106,10 +107,18 @@ function cerrarFicha(){$('ficha').classList.remove('on');fichaId=null;velo($('dr
 $('velo').onclick=()=>{cerrarFicha();abrirBolsa(false)};
 addEventListener('keydown',e=>{if(e.key==='Escape'){cerrarFicha();abrirBolsa(false)}});
 
+/* Cambia una foto con un fundido suave, ya cargada */
+function cambiarFoto(img,src,alt){
+  if(!img||img.getAttribute('src')===src){if(img)img.alt=alt;return}
+  const pre=new Image();pre.onload=()=>{img.style.opacity=0;setTimeout(()=>{img.src=src;img.alt=alt;img.style.opacity=1},160)};pre.src=src;
+}
+/* Precarga las fotos de colores al pasar el mouse */
+function precargar(x){(x.colores||[]).forEach(c=>{const i=new Image();i.src=foto(x,BASE,c.n)})}
+
 /* Clics comunes */
 document.addEventListener('click',e=>{
-  const a=e.target.closest('[data-add]');if(a){e.preventDefault();e.stopPropagation();agregar(a.dataset.add);return}
-  const v=e.target.closest('[data-ver]');if(v){e.preventDefault();abrirFicha(v.dataset.ver)}
+  const a=e.target.closest('[data-add]');if(a){e.preventDefault();e.stopPropagation();agregar(a.dataset.add,a.dataset.color);return}
+  const v=e.target.closest('[data-ver]');if(v){e.preventDefault();abrirFicha(v.dataset.ver,v.dataset.color)}
 });
 
 /* Tienda elegida */

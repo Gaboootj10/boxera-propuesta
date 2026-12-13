@@ -103,5 +103,9 @@ const CATEGORIAS = [
 
 const sol = n => 'S/ ' + n.toLocaleString('es-PE');
 const wa = t => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
-const foto = (x, base = '') => `${base}img/${x.img || x.id}.webp`;
+const foto = (x, base = '', color) => {
+  const f = typeof FOTOS !== 'undefined' && FOTOS[x.id];
+  if (f) return base + (f[color] || f[x.colores[0].n] || Object.values(f)[0]);
+  return `${base}img/${x.img || x.id}.webp`;
+};
 const porId = id => PRODUCTOS.find(x => x.id === id);

@@ -1,0 +1,30 @@
+/* Página /comparar */
+.cab{text-align:center;padding:64px 0 36px}
+.cab h1{font-size:clamp(36px,5vw,56px);font-weight:600;letter-spacing:-.035em;line-height:1.05}
+.cab p{color:var(--tx2);font-size:19px;margin-top:10px}
+.cols{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:28px}
+.sel{position:relative}
+.sel select{width:100%;appearance:none;-webkit-appearance:none;border:1px solid #d2d2d7;border-radius:12px;padding:13px 40px 13px 16px;font-size:15px;background:#fff;outline:0;cursor:pointer}
+.sel::after{content:"";position:absolute;right:16px;top:50%;width:7px;height:7px;border-right:1.5px solid var(--tx2);border-bottom:1.5px solid var(--tx2);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.mod{text-align:center;padding-top:26px}
+.mod img{height:260px;width:100%;object-fit:contain;mix-blend-mode:multiply;cursor:pointer}
+.mod .sw-r{display:flex;gap:7px;justify-content:center;margin:20px 0 14px;flex-wrap:wrap}
+.mod .sw-r{gap:10px}
+.mod .cn{font-size:13px;color:var(--tx2);margin:-4px 0 10px}
+.mod h2{font-size:22px;font-weight:600;letter-spacing:-.02em}
+.mod .pr{font-size:17px;margin:4px 0 16px}
+.mod .acc{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.mod .acc .btn{padding:9px 18px;font-size:14px}
+.filas{margin-top:46px}
+.fila{border-top:1px solid var(--linea);padding:26px 0}
+.fila h3{font-size:13px;font-weight:600;color:var(--tx2);text-align:center;margin-bottom:14px;letter-spacing:.01em}
+.fila .cols div{text-align:center;font-size:15px;line-height:1.5}
+.fila .cols div.dif{font-weight:500;color:var(--tx)}
+.fila h3{color:var(--azul)}
+.fila .vacio-c{color:var(--tx3)}
+.opc{display:flex;justify-content:center;gap:10px;margin-bottom:34px;font-size:14px;color:var(--tx2);align-items:center;flex-wrap:wrap}
+.opc button{border:1px solid #d2d2d7;background:#fff;border-radius:999px;padding:7px 16px;font-size:13px}
+.opc button.on{background:var(--noche);color:#fff;border-color:var(--noche)}
+.oculto{position:absolute;left:-9999px}
+@media(max-width:700px){.cols{gap:12px}.mod img{height:150px}.mod h2{font-size:16px}.mod .pr{font-size:14px}.mod .acc .btn.sec{display:none}.fila .cols div{font-size:13px}.sel select{font-size:13px;padding:11px 28px 11px 10px}.sel::after{right:10px}}
+.cab h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
