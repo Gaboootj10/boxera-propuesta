@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Versión 2 · Combinado con colores Boxera — BOXERA | iPhone, Mac, iPad y Samsung con garantía · Lima</title>
+<meta name="description" content="iPhone, Samsung y Apple con 12 meses de garantía. Tiendas en San Miguel, Miraflores y MegaPlaza. Delivery gratis en Lima y envíos a todo el Perú.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800;1,900&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --azul:#375FF5; --azul-2:#2340d8; --magenta:#FF0A78; --noche:#080B24; --noche-2:#10153A;
+  --tinta:#0b0d1a; --gris:#6b7090; --linea:#e6e8f2; --claro:#f5f6fb; --fondo:#fff;
+  --grad:linear-gradient(100deg,#375FF5 0%,#7b3ff2 50%,#FF0A78 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Barlow,system-ui,sans-serif;color:var(--tinta);background:var(--fondo);line-height:1.45}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+.inicio h1,h2.tt,.ban h3,.tool h3,.tienda .top,.drawer header h3,.big-n,.out .big,.card .precio{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;letter-spacing:-.5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;padding:13px 24px;border-radius:999px;border:0;cursor:pointer;font-size:15px;font-family:inherit;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-pri{background:var(--grad);color:#fff;box-shadow:0 8px 24px rgba(255,10,120,.28)}
+.btn-dark{background:var(--noche);color:#fff}
+.btn-line{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.35)}
+.lnk{color:var(--azul);font-weight:700}.lnk:hover{color:var(--magenta)}
+.lnk::after{content:" →"}
+h2.tt{font-size:clamp(38px,4.6vw,60px);line-height:.95}
+.sec{padding:70px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px;flex-wrap:wrap}
+.sec-head p{color:var(--gris);max-width:460px}
+.sec-head h2::before{content:"";display:block;width:46px;height:5px;border-radius:3px;background:var(--grad);margin-bottom:12px}
+
+/* Barra promo */
+.promo{background:var(--grad);color:#fff;font-size:13px;font-weight:700;text-align:center;height:36px;position:relative;overflow:hidden}
+.promo span{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s}
+.promo span.on{opacity:1;transform:none}
+.promo b{color:#ffe14d}
+
+/* Header */
+header.top{background:#fff;position:sticky;top:0;z-index:50;box-shadow:0 1px 0 var(--linea)}
+.top-row{display:flex;align-items:center;gap:26px;height:72px}
+.top-row .logo img{height:44px}
+.buscar{flex:1;max-width:560px;display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--linea);border-radius:999px;padding:0 18px;height:46px;color:var(--gris);transition:border-color .2s}
+.buscar:focus-within{border-color:var(--azul)}
+.buscar input{flex:1;border:0;background:none;font:inherit;font-size:15px;outline:none;color:var(--tinta)}
+.acciones{margin-left:auto;display:flex;align-items:center;gap:6px}
+.acc{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;padding:8px 10px;border-radius:14px;color:var(--tinta);background:none;border:0;cursor:pointer;font-family:inherit;position:relative}
+.acc:hover{background:var(--claro)}
+.acc svg{color:var(--azul)}
+.acc small{display:block;color:var(--gris);font-size:12px;font-weight:500;line-height:1.1}
+.acc b.cnt{position:absolute;top:2px;left:24px;background:var(--magenta);color:#fff;font-size:10px;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px;transform:scale(0);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.acc b.cnt.on{transform:scale(1)}
+.acc.pop{animation:pop .4s}
+@keyframes pop{50%{transform:scale(1.12)}}
+.cats{background:var(--noche)}
+.cats ul{display:flex;justify-content:center;gap:34px;list-style:none;font-size:15px;font-weight:600;height:48px;align-items:center;overflow-x:auto;scrollbar-width:none}
+.cats a{color:#c9cdf0;padding:13px 0;border-bottom:3px solid transparent;white-space:nowrap}
+.cats a:hover{color:#fff;border-image:var(--grad) 1}
+.cats a.hot{color:#fff;background:var(--grad);padding:6px 14px;border-radius:999px;border:0}
+@media(max-width:900px){.buscar,.acc .tx{display:none}.cats ul{justify-content:flex-start}}
+
+/* Loader con órbita (intro con el logo) */
+body.cargando{overflow:hidden}
+.loader{position:fixed;inset:0;z-index:200;background:var(--noche);display:grid;place-items:center;transition:background-color .9s ease}
+.loader.sale{background-color:rgba(8,11,36,0);pointer-events:none}
+.orb{position:relative;width:200px;height:200px;display:grid;place-items:center;transition:opacity .55s ease,transform .8s cubic-bezier(.6,0,.2,1)}
+.loader.sale .orb{opacity:0;transform:scale(.8)}
+.orb svg.ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.orb svg.ring circle{fill:none;stroke:url(#gRing);stroke-width:1.8;stroke-linecap:round;stroke-dasharray:597;stroke-dashoffset:597;animation:traza 1.2s .1s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes traza{to{stroke-dashoffset:0}}
+.orb-in{display:flex;flex-direction:column;align-items:center}
+.orb .ico{width:50px;height:66px;overflow:hidden;opacity:0;animation:aparece .8s .45s cubic-bezier(.2,.8,.2,1) forwards}
+.orb .ico img{height:66px;width:auto;max-width:none}
+.orb .nom{font-weight:700;letter-spacing:.55em;padding-left:.55em;font-size:13px;margin-top:8px;color:#fff;opacity:0;animation:aparece .9s .75s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes aparece{from{opacity:0;transform:translateY(8px) scale(.9);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.lp{position:fixed;z-index:201;left:0;top:0;transform-origin:50% 50%;opacity:0;filter:blur(16px);will-change:transform,opacity,filter;transition:opacity .9s ease,filter .9s ease;pointer-events:none}
+.lp.ve{opacity:1;filter:blur(0) drop-shadow(0 18px 26px rgba(0,0,0,.45))}
+.lp.vuela{transition:transform 1.15s cubic-bezier(.75,0,.2,1),opacity .6s ease,filter .6s ease}
+.lp img,.fp img{display:block;width:100%;height:auto;user-select:none}
+
+/* Hero: estructura de tienda, colores Boxera */
+.inicio{position:relative;overflow:hidden;color:#fff;background:
+  radial-gradient(800px 420px at 85% 20%,rgba(255,10,120,.33),transparent 60%),
+  radial-gradient(800px 520px at 10% 95%,rgba(55,95,245,.45),transparent 60%),var(--noche)}
+.inicio .wrap{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:46px}
+.inicio .eyebrow{font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:6px 14px;border-radius:999px}
+.inicio h1{font-size:clamp(60px,8vw,112px);line-height:.9;margin:14px 0 8px;background:linear-gradient(100deg,#fff 30%,#ff7ab8 70%,var(--magenta));-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 10px}
+.inicio .sub{font-size:clamp(18px,2vw,22px);color:#c9cdf0;max-width:620px}
+.inicio .precio-h{margin-top:10px;font-size:15px;color:#9aa0d0}
+.inicio .precio-h b{color:#fff}
+.inicio .ctas{display:flex;gap:12px;justify-content:center;margin-top:22px;flex-wrap:wrap}
+.inicio .rev{opacity:0;transform:translateY(22px);filter:blur(8px);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.8,.2,1),filter .9s ease}
+.inicio.listo .rev{opacity:1;transform:none;filter:none}
+.inicio.listo .rev:nth-child(2){transition-delay:.06s}.inicio.listo .rev:nth-child(3){transition-delay:.12s}
+.inicio.listo .rev:nth-child(4){transition-delay:.18s}.inicio.listo .rev:nth-child(5){transition-delay:.24s}
+.abanico{position:relative;width:100%;max-width:900px;height:min(46vh,430px);margin-top:10px}
+.abanico::before{content:"";position:absolute;width:380px;height:380px;border-radius:50%;background:var(--grad);filter:blur(80px);opacity:.45;left:50%;top:50%;transform:translate(-50%,-50%)}
+.fp{position:absolute;left:0;top:0;transform-origin:50% 50%;visibility:hidden;filter:drop-shadow(0 30px 34px rgba(0,0,0,.5));transition:translate .6s cubic-bezier(.2,.8,.2,1)}
+.abanico.on .fp{visibility:visible}
+.fp .fl{animation:flota 5s ease-in-out infinite alternate}
+.fp:nth-child(2) .fl{animation-delay:-1.6s}.fp:nth-child(3) .fl{animation-delay:-3.2s}
+@keyframes flota{from{transform:translateY(-8px)}to{transform:translateY(10px)}}
+.dots{display:flex;gap:8px;justify-content:center;padding:18px 0 26px;position:relative}
+.dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3)}
+.dots i.on{background:var(--grad);width:26px;border-radius:4px}
+@media(max-width:700px){.abanico{height:360px}}
+@media (prefers-reduced-motion:reduce){.fp .fl{animation:none}.inicio .rev{transition:none}}
+
+/* Beneficios */
+.beneficios{background:var(--claro);border-bottom:1px solid var(--linea)}
+.beneficios .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.benef{display:flex;gap:14px;align-items:center;padding:24px 18px;font-weight:700;font-size:15px}
+.benef svg{width:46px;height:46px;padding:11px;border-radius:14px;background:var(--grad);color:#fff;stroke-width:1.8}
+.benef small{display:block;color:var(--gris);font-weight:500;font-size:13px}
+@media(max-width:900px){.beneficios .wrap{grid-template-columns:1fr 1fr}}
+
+/* Categorías */
+.cat-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:14px}
+.cat{background:#fff;border:1.5px solid var(--linea);border-radius:22px;padding:22px 12px 16px;text-align:center;font-weight:800;font-size:15px;transition:transform .2s,box-shadow .2s,border-color .2s}
+.cat:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(55,95,245,.16);border-color:transparent}
+.cat .im{height:84px;display:grid;place-items:center;margin-bottom:12px}
+.cat .im img{max-height:84px;width:auto;mix-blend-mode:multiply}
+.cat .im svg{width:66px;height:66px;padding:14px;border-radius:50%;background:var(--claro);color:var(--azul);stroke-width:1.4}
+.cat:hover .im svg{background:var(--grad);color:#fff}
+@media(max-width:1000px){.cat-grid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:560px){.cat-grid{grid-template-columns:repeat(3,1fr)}}
+
+/* Banners 2 columnas */
+.banners{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ban{border-radius:28px;min-height:420px;padding:44px 30px 0;text-align:center;display:flex;flex-direction:column;align-items:center;overflow:hidden;position:relative}
+.ban h3{font-size:clamp(40px,4vw,58px);line-height:.92}
+.ban p{font-size:18px;margin-top:8px;color:inherit!important;opacity:.8;font-weight:500}
+.ban .ctas{display:flex;gap:18px;margin-top:18px;align-items:center}
+.ban .vis{margin-top:auto;width:100%;display:grid;place-items:end center;min-height:180px;position:relative}
+.ban .vis img{max-height:220px;width:auto;mix-blend-mode:multiply}
+.ban.dark{background:radial-gradient(500px 300px at 80% 0%,rgba(255,10,120,.35),transparent 60%),var(--noche);color:#fff}
+.ban.dark .lnk{color:#fff!important}
+.ban.gris{background:var(--claro)}
+.ban.azul{background:var(--grad);color:#fff}
+.ban.azul svg{color:#fff!important}
+.ban.azul .btn-dark{background:#fff;color:var(--tinta)}
+.ban.rosa{background:#ffe14d;border:4px solid var(--tinta);box-shadow:8px 8px 0 var(--tinta)}
+.ban .big-n{font-size:130px;line-height:.9;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 14px 30px}
+.ban.rosa .big-n{background:none;color:var(--magenta);-webkit-text-stroke:0}
+@media(max-width:860px){.banners{grid-template-columns:1fr}}
+
+/* Productos */
+.tabs{display:flex;gap:8px;margin-bottom:26px;overflow-x:auto;scrollbar-width:none}
+.tab{background:#fff;border:1.5px solid var(--linea);font:inherit;font-weight:700;font-size:14px;color:var(--tinta);padding:10px 18px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.tab.on{background:var(--noche);color:#fff;border-color:var(--noche)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
+.card{border-radius:22px;background:#fff;border:1px solid var(--linea);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s}
+.card:hover{box-shadow:0 20px 50px rgba(20,30,90,.13);transform:translateY(-4px)}
+.card .pic{aspect-ratio:1/.95;background:var(--claro);display:grid;place-items:center;position:relative}
+.card .pic img{width:78%;height:78%;object-fit:contain;mix-blend-mode:multiply}
+.card .pic svg{width:90px;height:90px;stroke-width:.9;color:#c9cdf0}
+.card .lbl{position:absolute;top:12px;left:12px;background:var(--magenta);color:#fff;font-size:11px;font-weight:800;padding:5px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:1px}
+.card .lbl.az{background:var(--azul)}
+.card .info{padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card h3{font-size:17px;font-weight:700}
+.card .precio{font-size:30px;font-style:normal;font-weight:800;line-height:1.1}
+.card .cuota{font-size:13px;color:var(--gris)}
+.card .cuota b{color:var(--magenta)}
+.card .acc2{margin-top:auto;padding-top:14px;display:flex;gap:8px}
+.card .acc2 a{flex:1;text-align:center;padding:10px;border-radius:12px;font-weight:700;font-size:14px}
+.card .acc2 .p{background:var(--claro)}
+.card .acc2 .w{background:var(--grad);color:#fff}
+
+/* Herramientas (sección oscura) */
+#herramientas{background:var(--noche)!important;color:#fff;padding-top:70px!important}
+#herramientas .sec-head p{color:#9aa0d0}
+.tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:900px){.tools-grid{grid-template-columns:1fr}}
+.tool{background:var(--noche-2);border:1px solid rgba(255,255,255,.08);border-radius:28px;padding:34px;position:relative;overflow:hidden}
+.tool::after{content:"";position:absolute;inset:auto -80px -80px auto;width:220px;height:220px;border-radius:50%;background:var(--grad);filter:blur(60px);opacity:.35;pointer-events:none}
+.tool h3{font-size:40px;line-height:.95}
+.tool > p{color:#9aa0d0;margin:8px 0 18px}
+.tool label{display:block;font-size:13px;font-weight:700;color:#c9cdf0;margin:16px 0 8px;text-transform:uppercase;letter-spacing:1px}
+.tool select{width:100%;background:#1a2050;color:#fff;border:1px solid rgba(255,255,255,.15);padding:14px;border-radius:14px;font:inherit;font-size:15px}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:transparent;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.seg button.on{background:#fff;color:var(--tinta)}
+input[type=range]{width:100%;accent-color:var(--magenta)}
+.out{margin-top:22px;padding:22px;border-radius:18px;background:rgba(255,255,255,.06);position:relative;z-index:1}
+.out .big{font-size:52px;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:6px}
+.out small{color:#9aa0d0;display:block;margin-top:4px;font-size:13px}
+.tool .btn{margin-top:18px;position:relative;z-index:1}
+.tool .btn-dark{background:#fff;color:var(--tinta)}
+
+/* Servicio técnico */
+.st-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:900px){.st-grid{grid-template-columns:1fr}}
+.st{border-radius:24px;padding:30px;background:var(--claro);border:1px solid var(--linea);display:flex;flex-direction:column;gap:6px}
+.st svg{width:54px;height:54px;padding:13px;border-radius:16px;background:var(--grad);color:#fff;margin-bottom:14px}
+.st h3{font-size:22px;font-weight:800}
+.st .t{font-size:13px;font-weight:700;background:#fff;padding:5px 12px;border-radius:999px;align-self:flex-start}
+.st .desde{font-size:14px;color:var(--gris);margin-top:6px}
+.st .desde b{font-family:"Barlow Condensed";font-size:34px;color:var(--tinta);font-weight:800}
+.st .lnk{margin-top:10px}
+
+/* Tiendas */
+.t-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:900px){.t-grid{grid-template-columns:1fr}}
+.tienda{background:#fff;border-radius:24px;overflow:hidden;border:1px solid var(--linea)}
+.tienda .top{height:160px;background:var(--grad);color:#fff;display:flex;align-items:flex-end;padding:20px;font-size:40px;line-height:.9}
+.tienda:nth-child(3) .top{background:linear-gradient(100deg,var(--magenta),var(--azul))}
+.tienda .top.foto{background:linear-gradient(transparent,rgba(8,11,36,.85)),url(https://static.wixstatic.com/media/0e0b95_193336f0bb1f48629d69d774fbee1d80f000.jpg) center 30%/cover}
+.tienda .bd{padding:22px}
+.tienda .bd p{color:var(--gris);font-size:15px}
+.tienda .row{display:flex;gap:16px;margin-top:14px;font-size:14px}
+.abierto{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#14a44d;margin-bottom:8px}
+.abierto::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+
+/* Footer */
+footer.pie{background:var(--noche);color:#9aa0d0;font-size:14px;padding:60px 0 28px;margin-top:30px;border-top:5px solid;border-image:var(--grad) 1}
+footer.pie .cols{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:30px;padding-bottom:34px;border-bottom:1px solid rgba(255,255,255,.1)}
+@media(max-width:900px){footer.pie .cols{grid-template-columns:1fr 1fr}}
+footer.pie h4{color:#fff;font-size:15px;margin-bottom:12px}
+footer.pie li{list-style:none;margin:7px 0}
+footer.pie li:hover{color:#fff}
+footer.pie .logo img{height:44px;filter:brightness(0) invert(1);margin-bottom:12px}
+footer.pie .legal{padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.lr{display:inline-flex;gap:8px;align-items:center;border:1px solid rgba(255,255,255,.25);padding:8px 14px;border-radius:10px;color:#fff;font-weight:600}
+
+/* Carrito */
+.velo{position:fixed;inset:0;background:rgba(8,11,36,.5);backdrop-filter:blur(4px);z-index:90;opacity:0;pointer-events:none;transition:opacity .3s}
+.velo.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:#fff;z-index:100;transform:translateX(100%);transition:transform .4s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.drawer header{padding:22px;border-bottom:1px solid var(--linea);display:flex;justify-content:space-between;align-items:center}
+.drawer header h3{font-size:34px}
+.drawer .x{background:var(--claro);border:0;width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:18px}
+.drawer .items{flex:1;overflow:auto;padding:10px 22px}
+.it{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--linea);align-items:center}
+.it .im{width:64px;height:64px;border-radius:12px;background:var(--claro);display:grid;place-items:center;flex:none;overflow:hidden}
+.it .im img{width:85%;mix-blend-mode:multiply}
+.it .im svg{width:30px;height:30px;color:var(--azul)}
+.it .nm{flex:1;font-weight:700;font-size:15px}
+.it .nm small{display:block;color:var(--gris);font-weight:500}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:28px;height:28px;border-radius:50%;border:1px solid var(--linea);background:#fff;cursor:pointer;font-weight:700}
+.drawer footer{padding:22px;border-top:1px solid var(--linea)}
+.tot{display:flex;justify-content:space-between;font-weight:700;margin-bottom:6px}
+.tot.big{font-size:24px;font-family:"Barlow Condensed";font-weight:800}
+.vacio{text-align:center;color:var(--gris);padding:60px 0}
+.pagos{display:grid;gap:10px;margin:16px 0}
+.pago{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;border:1.5px solid var(--linea);border-radius:14px;padding:14px;cursor:pointer;font-weight:700}
+.pago:has(input:checked){border-color:var(--magenta)}
+.pago input{accent-color:var(--magenta)}
+.pago small{grid-column:2;display:block;font-weight:500;color:var(--gris);font-size:13px}
+.pago.dis{opacity:.45;cursor:not-allowed}
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,120px);background:var(--noche);color:#fff;padding:14px 22px;border-radius:999px;font-weight:700;z-index:120;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.toast.on{transform:translate(-50%,0)}
+.demo-tag{font-size:11px;background:#ffe14d;color:var(--tinta);padding:3px 8px;border-radius:6px;font-weight:800;letter-spacing:1px}
+.fab{position:fixed;right:22px;bottom:22px;z-index:60;width:62px;height:62px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 12px 30px rgba(37,211,102,.5)}
+.fab svg{width:32px;height:32px;fill:#fff}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><linearGradient id="gRing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#375FF5"/><stop offset=".5" stop-color="#7b3ff2"/><stop offset="1" stop-color="#FF0A78"/></linearGradient></defs>
+  <symbol id="ic-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+  <symbol id="ic-android" viewBox="0 0 24 24"><rect x="6.5" y="2" width="11" height="20" rx="2"/><circle cx="12" cy="4.6" r=".5"/></symbol>
+  <symbol id="ic-watch" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="3"/><path d="M9 6l1-4h4l1 4M9 18l1 4h4l1-4"/></symbol>
+  <symbol id="ic-mac" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></symbol>
+  <symbol id="ic-ipad" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2.5"/><path d="M11.5 19h1"/></symbol>
+  <symbol id="ic-audio" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></symbol>
+  <symbol id="ic-pencil" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></symbol>
+  <symbol id="ic-tool" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L3 17.7 6.3 21l6.3-6.3a4 4 0 0 0 5.1-5.4l-2.5 2.5-2.6-.4-.4-2.6z"/></symbol>
+  <symbol id="ic-truck" viewBox="0 0 24 24"><path d="M1 6h13v10H1zM14 10h4l3 3v3h-7"/><circle cx="5.5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/></symbol>
+  <symbol id="ic-shield" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+  <symbol id="ic-store" viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6"/></symbol>
+  <symbol id="ic-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></symbol>
+  <symbol id="ic-swap" viewBox="0 0 24 24"><path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></symbol>
+  <symbol id="ic-battery" viewBox="0 0 24 24"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2M6 10v4M9.5 10v4"/></symbol>
+  <symbol id="ic-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="ic-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="ic-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="ic-chat" viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></symbol>
+</svg>
+
+<div class="promo" id="promo">
+  <span class="on">Delivery <b>GRATIS</b> en Lima 24/7 · Envíos a todo el Perú con Olva</span>
+  <span>12 meses de garantía en todos los equipos · Boleta o factura</span>
+  <span>Separa tu equipo desde <b>S/ 50</b> con Plan Acumulativo</span>
+  <span>Deja tu equipo usado como parte de pago</span>
+</div>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="logo" href="#"><img src="https://static.wixstatic.com/media/0e0b95_a00325e4470d40c497e355fe9b0f0daf~mv2.png" alt="BOXERA - Tecnología que conecta"></a>
+    <label class="buscar"><svg class="i"><use href="#ic-search"/></svg><input type="search" placeholder="¿Qué estás buscando? iPhone 17, MacBook, Apple Watch…" id="q"></label>
+    <div class="acciones">
+      <a class="acc" href="#tiendas"><svg class="i"><use href="#ic-pin"/></svg><span class="tx">Tiendas<small>3 en Lima</small></span></a>
+      <a class="acc" target="_blank" href="https://wa.me/51913251708?text=Hola%20Boxera%2C%20quiero%20informaci%C3%B3n"><svg class="i"><use href="#ic-chat"/></svg><span class="tx">Ayuda<small>WhatsApp</small></span></a>
+      <button class="acc" id="cartBtn" aria-label="Abrir carrito"><svg class="i"><use href="#ic-bag"/></svg><b class="cnt" id="cartCount">0</b><span class="tx">Carrito</span></button>
+    </div>
+  </div>
+  <nav class="cats"><ul>
+    <li><a href="#equipos" data-go="iphone">iPhone</a></li>
+    <li><a href="#equipos" data-go="samsung">Samsung</a></li>
+    <li><a href="#equipos" data-go="mac">Mac</a></li>
+    <li><a href="#equipos" data-go="mac">iPad</a></li>
+    <li><a href="#equipos" data-go="watch">Watch</a></li>
+    <li><a href="#equipos" data-go="acc">Accesorios</a></li>
+    <li><a href="#herramientas">Parte de pago</a></li>
+    <li><a href="#herramientas" class="hot">Plan Acumulativo</a></li>
+    <li><a href="#tecnico">Servicio Técnico</a></li>
+  </ul></nav>
+</header>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="orb">
+    <svg class="ring" viewBox="0 0 200 200"><circle cx="100" cy="100" r="95"/></svg>
+    <div class="orb-in">
+      <div class="ico"><img src="https://static.wixstatic.com/media/0e0b95_a00325e4470d40c497e355fe9b0f0daf~mv2.png" alt=""></div>
+      <div class="nom">BOXERA</div>
+    </div>
+  </div>
+</div>
+
+<section class="inicio" id="inicio"><div class="wrap">
+  <span class="eyebrow rev">Nuevo · Ya disponible en Boxera</span>
+  <h1 class="rev">iPhone 17 Pro</h1>
+  <p class="sub rev">Lo más Pro hasta ahora. Con 12 meses de garantía y delivery hoy mismo.</p>
+  <p class="precio-h rev">Desde <b>S/ 5,000</b> o sepáralo con <b>S/ 50</b></p>
+  <div class="ctas rev">
+    <a class="btn btn-pri" href="#equipos" data-go="iphone">Comprar</a>
+    <a class="btn btn-line" href="#herramientas">Cotiza tu equipo usado</a>
+  </div>
+  <div class="abanico" id="abanico" aria-label="iPhone en azul, naranja y titanio"></div>
+</div>
+<div class="dots"><i class="on"></i><i></i><i></i></div>
+</section>
+
+<div class="beneficios"><div class="wrap">
+  <div class="benef"><svg class="i"><use href="#ic-truck"/></svg><div>Delivery gratis en Lima<small>Llega hoy · 24/7</small></div></div>
+  <div class="benef"><svg class="i"><use href="#ic-shield"/></svg><div>12 meses de garantía<small>En todos los equipos</small></div></div>
+  <div class="benef"><svg class="i"><use href="#ic-store"/></svg><div>Recojo en tienda<small>San Miguel · Miraflores · MegaPlaza</small></div></div>
+  <div class="benef"><svg class="i"><use href="#ic-card"/></svg><div>Pago seguro<small>Tarjetas, Yape, Plin</small></div></div>
+</div></div>
+
+<section class="sec"><div class="wrap">
+  <div class="sec-head"><h2 class="tt">Compra por categoría</h2></div>
+  <div class="cat-grid">
+    <a class="cat" href="#equipos" data-go="iphone"><div class="im"><img src="https://static.wixstatic.com/media/0e0b95_3a611afaa7c04fc8a706523a395a8312~mv2.png" alt=""></div>iPhone</a>
+    <a class="cat" href="#equipos" data-go="samsung"><div class="im"><svg class="i"><use href="#ic-android"/></svg></div>Samsung</a>
+    <a class="cat" href="#equipos" data-go="mac"><div class="im"><img src="https://static.wixstatic.com/media/0e0b95_9362787712424d909c1fdea677075446~mv2.jpeg" alt=""></div>Mac</a>
+    <a class="cat" href="#equipos" data-go="mac"><div class="im"><svg class="i"><use href="#ic-ipad"/></svg></div>iPad</a>
+    <a class="cat" href="#equipos" data-go="watch"><div class="im"><svg class="i"><use href="#ic-watch"/></svg></div>Apple Watch</a>
+    <a class="cat" href="#equipos" data-go="acc"><div class="im"><svg class="i"><use href="#ic-audio"/></svg></div>Accesorios</a>
+    <a class="cat" href="#tecnico"><div class="im"><svg class="i"><use href="#ic-tool"/></svg></div>Servicio técnico</a>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="banners">
+    <div class="ban dark">
+      <h3>Galaxy S26 Ultra</h3><p>El Samsung más potente. Ya en Boxera.</p>
+      <div class="ctas"><a class="btn btn-pri" href="#equipos" data-go="samsung">Comprar</a><a class="lnk" style="color:#6e8cff" href="https://wa.me/51913251708?text=Hola%20Boxera%2C%20me%20interesa%20el%20Galaxy%20S26%20Ultra" target="_blank">Consultar stock</a></div>
+      <div class="vis"><div class="big-n">S26</div></div>
+    </div>
+    <div class="ban gris">
+      <h3>MacBook Pro M4 Max</h3><p style="color:#424245">Potencia de otro nivel para crear.</p>
+      <div class="ctas"><a class="btn btn-pri" href="#equipos" data-go="mac">Comprar</a><a class="lnk" href="#equipos" data-go="mac">Ver todos los Mac</a></div>
+      <div class="vis"><img src="https://static.wixstatic.com/media/0e0b95_9362787712424d909c1fdea677075446~mv2.jpeg" alt="MacBook Pro"></div>
+    </div>
+    <div class="ban azul">
+      <h3>Tu equipo vale más aquí</h3><p style="color:#424245">Déjalo como parte de pago y estrena hoy.</p>
+      <div class="ctas"><a class="btn btn-dark" href="#herramientas">Cotizar al instante</a></div>
+      <div class="vis"><svg class="i" style="width:140px;height:140px;stroke-width:.8;color:var(--azul);margin-bottom:30px"><use href="#ic-swap"/></svg></div>
+    </div>
+    <div class="ban rosa">
+      <h3>Plan Acumulativo</h3><p style="color:#424245">Sepáralo hoy y págalo a tu ritmo.</p>
+      <div class="ctas"><a class="btn btn-dark" href="#herramientas">Calcular mi plan</a></div>
+      <div class="vis"><div class="big-n">S/ 50</div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="equipos" style="padding-top:20px"><div class="wrap">
+  <div class="sec-head"><h2 class="tt">Elige tu equipo</h2><p>Precios con stock real. Pregunta por WhatsApp y te mandamos foto y video del equipo.</p></div>
+  <div class="tabs" id="chips">
+    <button class="tab on" data-f="todos">Todo</button>
+    <button class="tab" data-f="iphone">iPhone</button>
+    <button class="tab" data-f="samsung">Samsung</button>
+    <button class="tab" data-f="watch">Apple Watch</button>
+    <button class="tab" data-f="mac">Mac y iPad</button>
+    <button class="tab" data-f="acc">Accesorios</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="sec" id="herramientas" style="background:#fff;padding-top:30px"><div class="wrap">
+  <div class="sec-head"><h2 class="tt">Lo que solo Boxera tiene</h2><p>Lo que más nos preguntan por DM, ahora resuelto en 10 segundos.</p></div>
+  <div class="tools-grid">
+    <div class="tool">
+      <h3>Equipo como parte de pago</h3>
+      <p>Dinos qué celular tienes y te damos un estimado al instante.</p>
+      <label>Tu equipo actual</label>
+      <select id="usado">
+        <option value="900">iPhone 11</option><option value="1200">iPhone 12</option><option value="1550" selected>iPhone 13</option>
+        <option value="1800">iPhone 13 Pro</option><option value="2000">iPhone 14</option><option value="2400">iPhone 14 Pro</option><option value="2500">iPhone 15</option>
+      </select>
+      <label>Estado</label>
+      <div class="seg" id="estado"><button data-k="1">Como nuevo</button><button data-k=".85" class="on">Buen estado</button><button data-k=".65">Con detalles</button></div>
+      <div class="out"><small>Te tomamos hasta</small><div class="big" id="valUsado">S/ 0</div><small>Monto referencial. Se confirma en tienda revisando el equipo.</small></div>
+      <a class="btn btn-pri" id="waUsado" target="_blank" href="#">Cotizar por WhatsApp</a>
+    </div>
+    <div class="tool">
+      <h3>Plan Acumulativo</h3>
+      <p>Separa tu equipo desde S/ 50 y completa el pago como prefieras.</p>
+      <label>Equipo que quieres</label>
+      <select id="meta">
+        <option value="3708">iPhone 17 — S/ 3,708</option><option value="5000" selected>iPhone 17 Pro — S/ 5,000</option>
+        <option value="5900">iPhone 16 Pro Max — S/ 5,900</option><option value="5000">Galaxy S26 Ultra — S/ 5,000</option>
+      </select>
+      <label>Abono semanal: <span id="abonoTxt"></span></label>
+      <input type="range" id="abono" min="50" max="1000" step="50" value="250">
+      <div class="out"><small>Lo tienes en tus manos en</small><div class="big" id="semanas">0 semanas</div><small id="fecha"></small></div>
+      <a class="btn btn-dark" id="waPlan" target="_blank" href="#">Separar mi equipo</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="tecnico" style="padding-top:30px"><div class="wrap">
+  <div class="sec-head"><h2 class="tt">Servicio técnico</h2><p>Reserva tu hora online y llega sin colas. Repuestos de calidad y garantía en cada reparación.</p></div>
+  <div class="st-grid">
+    <div class="st"><svg class="i"><use href="#ic-battery"/></svg><h3>Cambio de batería</h3><span class="t">Listo en 1 hora</span><p class="desde">Desde <b>S/ 200</b></p><a class="lnk" href="https://www.boxera.pe/book-online">Reservar hora</a></div>
+    <div class="st"><svg class="i"><use href="#ic-phone"/></svg><h3>Cambio de pantalla</h3><span class="t">Listo en 1 hora</span><p class="desde">Desde <b>S/ 330</b></p><a class="lnk" href="https://www.boxera.pe/book-online">Reservar hora</a></div>
+    <div class="st"><svg class="i"><use href="#ic-tool"/></svg><h3>Cambio de tapa</h3><span class="t">Listo en 3 horas</span><p class="desde">Desde <b>S/ 150</b></p><a class="lnk" href="https://www.boxera.pe/book-online">Reservar hora</a></div>
+  </div>
+</div></section>
+
+<section class="sec" id="tiendas" style="padding-top:30px"><div class="wrap">
+  <div class="sec-head"><h2 class="tt">Visítanos en tienda</h2><p>Lunes a sábado 9:00 am – 9:00 pm · Domingo 10:30 am – 9:00 pm</p></div>
+  <div class="t-grid">
+    <div class="tienda"><div class="top foto">San Miguel</div><div class="bd"><span class="abierto" data-abierto>Abierto ahora</span><p>Av. Universitaria 1135 – San Miguel<br>Ref.: espalda de D’Paso Strip Center</p><div class="row"><a class="lnk" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Av.+Universitaria+1135+San+Miguel+Lima">Cómo llegar</a><a class="lnk" target="_blank" href="https://wa.me/51913251708?text=Hola%2C%20voy%20a%20la%20tienda%20de%20San%20Miguel">WhatsApp</a></div></div></div>
+    <div class="tienda"><div class="top">Miraflores</div><div class="bd"><span class="abierto" data-abierto>Abierto ahora</span><p>Calle Esperanza 247 – Miraflores<br>&nbsp;</p><div class="row"><a class="lnk" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Calle+Esperanza+247+Miraflores+Lima">Cómo llegar</a><a class="lnk" target="_blank" href="https://wa.me/51913251708?text=Hola%2C%20voy%20a%20la%20tienda%20de%20Miraflores">WhatsApp</a></div></div></div>
+    <div class="tienda"><div class="top">MegaPlaza</div><div class="bd"><span class="abierto" data-abierto>Abierto ahora</span><p>C.C. MegaPlaza – Independencia<br>Primer nivel, frente a Cinemark</p><div class="row"><a class="lnk" target="_blank" href="https://www.google.com/maps/search/?api=1&query=MegaPlaza+Independencia+Lima">Cómo llegar</a><a class="lnk" target="_blank" href="https://wa.me/51913251708?text=Hola%2C%20voy%20a%20la%20tienda%20de%20MegaPlaza">WhatsApp</a></div></div></div>
+  </div>
+</div></section>
+
+<footer class="pie"><div class="wrap">
+  <div class="cols">
+    <div><div class="logo"><img src="https://static.wixstatic.com/media/0e0b95_a00325e4470d40c497e355fe9b0f0daf~mv2.png" alt="BOXERA"></div><p>Tecnología que conecta. iPhone, Samsung y Apple con garantía real. +20,000 clientes felices en todo el Perú.</p></div>
+    <div><h4>Comprar</h4><ul><li>iPhone</li><li>Samsung</li><li>Mac y iPad</li><li>Apple Watch</li><li>Accesorios</li></ul></div>
+    <div><h4>Servicios</h4><ul><li>Plan Acumulativo</li><li>Equipo como parte de pago</li><li>Servicio técnico</li><li>Envíos a provincia</li></ul></div>
+    <div><h4>Contacto</h4><ul><li>913 251 708</li><li>oficinayredesbox@gmail.com</li><li>Instagram · TikTok · Facebook</li></ul></div>
+  </div>
+  <div class="legal"><span>© 2026 Boxera · Términos · Privacidad · Política de envío</span><span class="lr">📕 Libro de Reclamos</span></div>
+</div></footer>
+
+<div class="velo" id="velo"></div>
+<aside class="drawer" id="drawer" aria-label="Carrito">
+  <header><h3>Tu carrito</h3><button class="x" id="cerrar" aria-label="Cerrar">✕</button></header>
+  <div class="items" id="items"></div>
+  <footer id="pie"></footer>
+</aside>
+<div class="toast" id="toast"></div>
+
+<a class="fab" href="https://wa.me/51913251708?text=Hola%20Boxera" target="_blank" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>
+
+<script>
+const W='51913251708', IMGB='https://static.wixstatic.com/media/';
+const ICO={iphone:'ic-phone',samsung:'ic-android',watch:'ic-watch',mac:'ic-mac',acc:'ic-pencil'};
+const productos=[
+  {n:'iPhone 17 Pro Max',p:6800,c:'iphone',img:'0e0b95_3a611afaa7c04fc8a706523a395a8312~mv2.png',b:'Nuevo'},
+  {n:'iPhone 17 Pro',p:5000,c:'iphone',img:'0e0b95_739f9a7fd1084005b93df29551113bad~mv2.png',b:'Nuevo'},
+  {n:'iPhone 17',p:3708,c:'iphone',img:'0e0b95_2926fa0968454406a9b662cd6828e4f7~mv2.jpg'},
+  {n:'iPhone 16 Pro Max',p:5900,c:'iphone',img:'0e0b95_4a0338bdc0d846b996c7581c2fd19c3c~mv2.jpg',b:'Oferta'},
+  {n:'iPhone 15',p:3200,c:'iphone',img:'0e0b95_ed5849cd934c4ebfacacff40d84e2b62~mv2.jpg',b:'Más vendido',az:1},
+  {n:'iPhone 13',p:2600,c:'iphone',b:'Más vendido',az:1},
+  {n:'Galaxy S26 Ultra 512GB',p:5000,c:'samsung',b:'Nuevo'},
+  {n:'Apple Watch Ultra 3',p:3550,c:'watch'},
+  {n:'Apple Watch Series 11 46mm',p:2000,c:'watch'},
+  {n:'MacBook Air M1',p:2999,c:'mac'},
+  {n:'MacBook Pro M4 Max 16"',p:15500,c:'mac',img:'0e0b95_9362787712424d909c1fdea677075446~mv2.jpeg'},
+  {n:'Apple Pencil Pro',p:650,c:'acc'},
+];
+productos.forEach((x,i)=>x.id=i);
+const sol=n=>'S/ '+n.toLocaleString('es-PE');
+const $=id=>document.getElementById(id);
+const ico=(c,cls='i')=>`<svg class="${cls}"><use href="#${ICO[c]}"/></svg>`;
+let filtro='todos',busca='';
+function pintar(){
+  const q=busca.trim().toLowerCase();
+  const lista=productos.filter(x=>(filtro==='todos'||x.c===filtro)&&(!q||x.n.toLowerCase().includes(q)));
+  $('grid').innerHTML=lista.length?lista.map(x=>`
+  <div class="card"><div class="pic">${x.b?`<span class="lbl ${x.az?'az':''}">${x.b}</span>`:''}
+    ${x.img?`<img loading="lazy" src="${IMGB+x.img}" alt="${x.n}">`:ico(x.c)}</div>
+    <div class="info"><h3>${x.n}</h3><div class="precio">${sol(x.p)}</div>
+    <div class="cuota">o sepáralo desde <b>S/ 50</b></div>
+    <div class="acc2"><a class="p" target="_blank" href="https://wa.me/${W}?text=${encodeURIComponent('Hola Boxera, me interesa el '+x.n+' ('+sol(x.p)+'). ¿Tienen stock?')}">Consultar</a><a class="w" href="#" data-add="${x.id}">Agregar</a></div></div></div>`).join('')
+  :`<p style="color:var(--gris);grid-column:1/-1;padding:30px 0">No encontramos “${q}”. Escríbenos por WhatsApp y lo conseguimos.</p>`;
+}
+function filtrar(f){filtro=f;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.dataset.f===f));pintar()}
+$('grid').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;e.preventDefault();agregar(+b.dataset.add)});
+document.querySelectorAll('.tab').forEach(c=>c.onclick=()=>filtrar(c.dataset.f));
+document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',()=>filtrar(a.dataset.go)));
+$('q').addEventListener('input',e=>{busca=e.target.value;if(busca)filtrar('todos');pintar()});
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter')$('equipos').scrollIntoView({behavior:'smooth'})});
+
+/* Barra promo rotativa */
+(function(){const s=[...document.querySelectorAll('#promo span')];let i=0;setInterval(()=>{s[i].classList.remove('on');i=(i+1)%s.length;s[i].classList.add('on')},3500)})();
+
+/* ---------- Carrito (demo) ---------- */
+let cart=JSON.parse(localStorage.getItem('boxeraCart')||'{}');
+function guardar(){localStorage.setItem('boxeraCart',JSON.stringify(cart));render()}
+function agregar(id){cart[id]=(cart[id]||0)+1;guardar();toast('✓ '+productos[id].n+' agregado');const c=$('cartBtn');c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)}
+function abrir(v){$('drawer').classList.toggle('on',v);$('velo').classList.toggle('on',v)}
+$('cartBtn').onclick=()=>abrir(true);$('cerrar').onclick=$('velo').onclick=()=>abrir(false);
+let paso='carrito';
+function render(){
+  const ids=Object.keys(cart).filter(k=>cart[k]>0&&productos[k]);const n=ids.reduce((s,k)=>s+cart[k],0);
+  const sub=ids.reduce((s,k)=>s+cart[k]*productos[k].p,0);
+  $('cartCount').textContent=n;$('cartCount').classList.toggle('on',n>0);
+  if(!n){paso='carrito';$('items').innerHTML='<div class="vacio">Tu carrito está vacío<br><br><a class="btn btn-dark" href="#equipos" onclick="abrir(false)">Ver equipos</a></div>';$('pie').innerHTML='';return}
+  if(paso==='carrito'){
+    $('items').innerHTML=ids.map(k=>{const x=productos[k];return `<div class="it"><div class="im">${x.img?`<img src="${IMGB+x.img}" alt="">`:ico(x.c)}</div><div class="nm">${x.n}<small>${sol(x.p)}</small></div><div class="qty"><button data-q="${k}" data-d="-1">−</button>${cart[k]}<button data-q="${k}" data-d="1">+</button></div></div>`}).join('');
+    $('pie').innerHTML=`<div class="tot"><span>Subtotal</span><span>${sol(sub)}</span></div><div class="tot"><span>Envío</span><span style="color:#1a8f3c">Gratis en Lima</span></div><div class="tot big"><span>Total</span><span>${sol(sub)}</span></div><button class="btn btn-pri" style="width:100%;margin-top:12px" onclick="paso='pago';render()">Ir a pagar</button>`;
+  }else{
+    const yapeOk=sub<=2000;
+    $('items').innerHTML=`<p style="margin-top:10px;font-weight:600">¿Cómo quieres pagar? <span class="demo-tag">DEMO</span></p>
+    <div class="pagos">
+      <label class="pago"><input type="radio" name="pg" checked> 💳 Tarjeta de crédito o débito<small>Visa, Mastercard, Amex · en cuotas con tu banco</small></label>
+      <label class="pago ${yapeOk?'':'dis'}"><input type="radio" name="pg" ${yapeOk?'':'disabled'}> 📲 Yape / Plin<small>${yapeOk?'Pago al instante con código de aprobación':'Disponible para compras de hasta S/ 2,000'}</small></label>
+      <label class="pago"><input type="radio" name="pg"> 🏦 Transferencia bancaria<small>BCP, Interbank, BBVA · se confirma por WhatsApp</small></label>
+      <label class="pago"><input type="radio" name="pg"> 🏬 Separar y pagar en tienda<small>San Miguel, Miraflores o MegaPlaza</small></label>
+      <label class="pago"><input type="radio" name="pg"> 💰 Plan Acumulativo<small>Sepáralo hoy con S/ 50</small></label>
+    </div>`;
+    $('pie').innerHTML=`<div class="tot big"><span>Total</span><span>${sol(sub)}</span></div><button class="btn btn-pri" style="width:100%;margin-top:12px" onclick="pagar()">Pagar ${sol(sub)}</button><button class="btn" style="width:100%;background:none;color:var(--gris)" onclick="paso='carrito';render()">← Volver al carrito</button>`;
+  }
+}
+$('items').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const k=b.dataset.q;cart[k]=Math.max(0,cart[k]+ +b.dataset.d);guardar()});
+function pagar(){$('items').innerHTML='<div class="vacio" style="color:var(--tinta)"><div style="font-size:60px">🎉</div><h3 style="font-size:26px">¡Pedido confirmado!</h3><p style="color:var(--gris);margin-top:8px">Pedido #BX-'+(1000+Math.floor(Math.random()*9000))+'. Te escribimos por WhatsApp con el seguimiento de tu delivery.</p><p style="margin-top:14px"><span class="demo-tag">DEMO · NO SE COBRÓ NADA</span></p></div>';$('pie').innerHTML='';cart={};localStorage.removeItem('boxeraCart');paso='carrito';$('cartCount').classList.remove('on');$('cartCount').textContent=0}
+render();
+pintar();
+
+/* ---------- Inicio: pantalla de carga con el logo + órbita de iPhones que vuelan al abanico ---------- */
+(function(){
+  const M='https://static.wixstatic.com/media/';
+  const FOTOS={
+    naranja:{id:'0e0b95_3a611afaa7c04fc8a706523a395a8312~mv2.png',alt:'iPhone 17 Pro Max naranja'},
+    azul:{id:'0e0b95_739f9a7fd1084005b93df29551113bad~mv2.png',alt:'iPhone 17 Pro azul'},
+    desierto:{id:'0e0b95_4a0338bdc0d846b996c7581c2fd19c3c~mv2.jpg',alt:'iPhone 16 Pro Max titanio desierto'},
+    verde:{id:'0e0b95_ed5849cd934c4ebfacacff40d84e2b62~mv2.jpg',alt:'iPhone 15 verde'}
+  };
+  function recortar(src){return new Promise(res=>{
+    const im=new Image();im.crossOrigin='anonymous';
+    im.onload=()=>{try{
+      const s=Math.min(1,1000/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.round(im.naturalWidth*s),h=Math.round(im.naturalHeight*s);
+      const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(im,0,0,w,h);
+      const d=x.getImageData(0,0,w,h),p=d.data,bg=new Uint8Array(w*h),q=new Int32Array(w*h);let qh=0,qt=0;
+      const blanco=i=>{const r=p[i*4],g=p[i*4+1],b=p[i*4+2],mn=Math.min(r,g,b);return mn>=238&&Math.max(r,g,b)-mn<12};
+      const push=i=>{if(!bg[i]&&blanco(i)){bg[i]=1;q[qt++]=i}};
+      for(let X=0;X<w;X++){push(X);push((h-1)*w+X)}for(let Y=0;Y<h;Y++){push(Y*w);push(Y*w+w-1)}
+      while(qh<qt){const i=q[qh++],X=i%w;if(X>0)push(i-1);if(X<w-1)push(i+1);if(i>=w)push(i-w);if(i<w*(h-1))push(i+w)}
+      let x0=w,y0=h,x1=0,y1=0;
+      for(let i=0;i<w*h;i++){
+        if(bg[i]){p[i*4+3]=0;continue}
+        const X=i%w,Y=(i/w)|0;
+        if((X>0&&bg[i-1])||(X<w-1&&bg[i+1])||(Y>0&&bg[i-w])||(Y<h-1&&bg[i+w])){
+          const mn=Math.min(p[i*4],p[i*4+1],p[i*4+2]);p[i*4+3]=Math.max(0,Math.min(255,(255-mn)*6));}
+        if(X<x0)x0=X;if(X>x1)x1=X;if(Y<y0)y0=Y;if(Y>y1)y1=Y;}
+      x.putImageData(d,0,0);
+      const cw=x1-x0+1,ch=y1-y0+1,o=document.createElement('canvas');o.width=cw;o.height=ch;
+      o.getContext('2d').drawImage(c,x0,y0,cw,ch,0,0,cw,ch);
+      res({src:o.toDataURL('image/png'),ar:cw/ch});
+    }catch(e){res({src,ar:im.naturalWidth/im.naturalHeight})}};
+    im.onerror=()=>res(null);im.src=src;})}
+
+  const FAN=[
+    {k:'azul',x:-.27,y:.04,r:-11,h:.8,z:1},
+    {k:'desierto',x:.29,y:.06,r:10,h:.78,z:2},
+    {k:'naranja',x:0,y:0,r:0,h:.96,z:3}
+  ];
+  const ORB=[{k:'desierto',a:200},{k:'verde',a:150},{k:'naranja',a:-30},{k:'azul',a:28}];
+
+  const ab=$('abanico'),ini=$('inicio'),loader=$('loader');
+  const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.body.classList.add('cargando');scrollTo(0,0);
+  let IMG={},fps=[];
+
+  function final(){loader&&loader.remove();ab.classList.add('on');ini.classList.add('listo');document.body.classList.remove('cargando')}
+  function ubicar(){
+    const W=Math.min(ab.clientWidth,560),H=ab.clientHeight;
+    FAN.forEach((f,i)=>{const im=IMG[f.k];if(!im)return;const h=H*f.h,w=h*im.ar,cx=ab.clientWidth/2+W*f.x,cy=H/2+W*f.y*.4;
+      fps[i].style.width=w+'px';fps[i].style.transform=`translate(${cx-w/2}px,${cy-h/2}px) rotate(${f.r}deg)`;});
+  }
+
+  const tiempo=new Promise(r=>setTimeout(r,4000));
+  Promise.race([Promise.all(Object.entries(FOTOS).map(([k,f])=>recortar(M+f.id).then(r=>{if(r)IMG[k]={...r,alt:f.alt}}))),tiempo]).then(()=>{
+    fps=FAN.map(f=>{const d=document.createElement('div');d.className='fp';d.style.zIndex=f.z;
+      if(IMG[f.k])d.innerHTML=`<div class="fl"><img src="${IMG[f.k].src}" alt="${IMG[f.k].alt}" draggable="false"></div>`;ab.appendChild(d);return d});
+    ubicar();addEventListener('resize',ubicar);
+    ini.addEventListener('mousemove',e=>{const r=ini.getBoundingClientRect(),mx=(e.clientX-r.left)/r.width-.5,my=(e.clientY-r.top)/r.height-.5;
+      fps.forEach((p,i)=>{const k=10+FAN[i].z*8;p.style.translate=`${mx*k}px ${my*k}px`})});
+    ini.addEventListener('mouseleave',()=>fps.forEach(p=>p.style.translate='0px 0px'));
+    if(quieto){final();return}
+
+    const LH=Math.max(120,Math.min(175,innerHeight*.22));
+    const orb=ORB.filter(o=>IMG[o.k]).map(o=>{const d=document.createElement('div');d.className='lp';const w=LH*IMG[o.k].ar;
+      d.style.width=w+'px';d.innerHTML=`<img src="${IMG[o.k].src}" alt="" draggable="false">`;document.body.appendChild(d);return {...o,el:d,w}});
+    let t0=performance.now(),giro=true;
+    (function orbitar(now){
+      if(!giro)return;
+      const t=(now-t0)/1000,cx=innerWidth/2,cy=innerHeight/2,rx=Math.min(innerWidth*.25,320),ry=Math.min(innerHeight*.2,150);
+      orb.forEach((o,i)=>{const a=(o.a+t*9)*Math.PI/180,x=cx+Math.cos(a)*rx,y=cy+Math.sin(a)*ry+Math.sin(t*1.6+i)*6;
+        o.el.style.transform=`translate(${x-o.w/2}px,${y-LH/2}px) rotate(${Math.sin(t+i)*7}deg)`});
+      requestAnimationFrame(orbitar);
+    })(t0);
+    setTimeout(()=>orb.forEach((o,i)=>setTimeout(()=>o.el.classList.add('ve'),i*130)),250);
+
+    setTimeout(()=>{
+      giro=false;loader.classList.add('sale');
+      orb.forEach(o=>{o.el.classList.add('vuela');const fi=FAN.findIndex(f=>f.k===o.k);
+        if(fi<0||o.k==='verde'){o.el.style.opacity=0;o.el.style.transform+=' scale(.6)';return}
+        const f=FAN[fi],p=fps[fi],r=p.getBoundingClientRect(),s=parseFloat(p.style.width)/o.w;
+        const cx=r.left+r.width/2,cy=r.top+r.height/2;
+        o.el.style.transform=`translate(${cx-o.w/2}px,${cy-LH/2}px) rotate(${f.r}deg) scale(${s})`;});
+      setTimeout(()=>ini.classList.add('listo'),250);
+      setTimeout(()=>{orb.forEach(o=>o.el.remove());final()},1200);
+    },2300);
+  });
+})();
+
+let k=.85;
+function usado(){const s=$('usado');const v=Math.round(s.value*k/10)*10;
+  $('valUsado').textContent=sol(v);
+  $('waUsado').href=`https://wa.me/${W}?text=${encodeURIComponent('Hola Boxera, quiero dejar mi '+s.options[s.selectedIndex].text+' como parte de pago.')}`;}
+document.querySelectorAll('#estado button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#estado button').forEach(x=>x.classList.remove('on'));b.classList.add('on');k=+b.dataset.k;usado()});
+$('usado').onchange=usado;usado();
+
+function plan(){const m=$('meta'),a=+$('abono').value;
+  const sem=Math.ceil((m.value-50)/a);$('abonoTxt').textContent=sol(a);
+  $('semanas').textContent=sem+' semanas';
+  const d=new Date();d.setDate(d.getDate()+sem*7);
+  $('fecha').textContent='Separando hoy con S/ 50 · aprox. '+d.toLocaleDateString('es-PE',{day:'numeric',month:'long',year:'numeric'});
+  $('waPlan').href=`https://wa.me/${W}?text=${encodeURIComponent('Hola Boxera, quiero separar el '+m.options[m.selectedIndex].text.split(' —')[0]+' con Plan Acumulativo.')}`;}
+$('meta').onchange=plan;$('abono').oninput=plan;plan();
+
+(function(){const d=new Date(),h=d.getHours()+d.getMinutes()/60,dom=d.getDay()===0;
+  const open=dom?(h>=10.5&&h<21):(h>=9&&h<21);
+  document.querySelectorAll('[data-abierto]').forEach(e=>{if(!open){e.textContent='Cerrado · abre '+(dom||d.getDay()===6&&h>=21?'10:30 am':'9:00 am');e.style.color='#c0392b'}});})();
+</script>
+<div style="position:fixed;left:16px;bottom:16px;z-index:300;background:linear-gradient(100deg,#375FF5,#7b3ff2 50%,#FF0A78);color:#fff;font:700 13px/1 system-ui,sans-serif;padding:10px 16px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.25)">Versión 2 · Combinado con colores Boxera</div>
+</body>
+</html>
